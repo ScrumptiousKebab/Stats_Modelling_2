@@ -79,6 +79,29 @@ Finally, I will document any further modelling decisions and discuss the finding
 
 These are my current findings from Week 4 and should not be treated as the group's final model selection.
 
+## Week 5 Residuals and Diagnostics
+**Ammar Islam**
+
+## Decision 1 — Which model, and why type = "deviance" is specified explicitly
+
+Checked model2 (injured ~ prev_injuries + age + minutes_played + training_load + bmi + position), the richer of Mao Mao's two models, since model1 is nested inside it.
+rstandard(model2, type = "deviance") was called with the type given explicitly from the start, learning from Decision 3 above (the Pearson-vs-deviance default mismatch on the Week 3 model). Confirmed by running in actual R: output matched a Python replication exactly.
+
+
+## Decision 2 — Goodness-of-fit numbers reported, but flagged as unreliable for this model
+
+Deviance GOF p = 0.987, Pearson GOF p = 0.076 (both computed and reported, since the brief asks for them).
+Decision: flag both as unreliable rather than cited as evidence the model fits. injured is ungrouped binary data (one row per player) with continuous predictors (age, minutes_played, bmi), so almost every covariate pattern is unique — exactly the situation the Week 4 lecture notes (citing Agresti) warn makes "the deviance... completely uninformative about model fit." The residual-vs-fitted and Pearson-vs-fitted plots show the matching "two parallel lines of dots" artefact the notes describe, which shouldn't be read as an extra pattern.
+The model1-vs-model2 likelihood ratio test is not subject to this caveat and can be cited normally (stat = 26.49, df = 7, p = 0.0004 — confirmed in R).
+
+
+## Decision 3 — Residual/influence findings: no single dominant point, but a systematic pattern
+
+28 of 620 players (4.5%) have |standardised deviance residual| > 2 — confirmed in R to match exactly, row-by-row.
+All 28 are players who were injured but were given a low fitted probability (mostly 0.03–0.14) — a systematic under-prediction of the minority class, not a handful of unrelated outliers.
+Cook's distance has no standout point (max ≈ 0.025) — unlike the Week 3 Poisson model's match 8, nothing here is individually influential in that sense, even though 54/620 clear the crude "4/n" rule of thumb (expected at this sample size, not itself a red flag).
+Decision: report the 28-case pattern as a genuine limitation of model2 (it under-predicts injuries for younger/lower-training-load players specifically), rather than investigating or removing individual rows — there's no single row to investigate the way there was for the Poisson model's match 8.
+
 
 ## Week 6 - Poisson Regression
 **Shajesh Jeyashanker | 12 November 2026**
