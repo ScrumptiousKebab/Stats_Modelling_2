@@ -41,6 +41,14 @@ For Week 4, I worked on fitting and interpreting binomial logistic regression mo
 
 **Files** `code/week4_Mao.R` and `outputs/week4`
 
+## Ammar Islam - Week 5: Residuals and Diagnostics
+
+For Week 5, I worked on residuals and diagnostics for the binomial logistics regression model.
+
+- Ran Deviance/Residual diagnostics, the deviance GOF test, Leverage, Cook's Distance and a sensitivity refit
+- Flagged the key limitation specific to this model: injured is ungrouped binary data with continuous predictors, so per the diagnostics lecture notes (Agresti) the GOF p-values and residual plot shape as evidence of fit the way they could for grouped data
+- Identified that all 28 flagged residuals ([r] >2) are injred players the model gaver a low fitted probability, i.e a systematic under-prediction of the minority class rather rthan isolated outliers; no single dominant influential point
+
 
 ## Shajesh Jeyashanker - Week 6: Poisson Regression
 
