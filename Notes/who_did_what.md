@@ -61,3 +61,14 @@ For Week 6, I worked on identifying count outcomes in the datasets and fitting P
 - Produced the standard diagnostic plots (residuals vs fitted, QQ-plots, Cook's distances, and leverage) to assess model fit.   
 - Implemented relative file paths in the R script to ensure the code runs seamlessly across the group's shared workspace.
 
+
+
+## Lefteris Panayiotis - Week 10: Ordinal Regression
+For Week 10, I explored how home/away status and opponent rank were related to match results, using an ordinal regression model.
+
+Created an ordered match result variable: Loss, Draw and Win.
+Fitted a proportional odds model using home/away status and opponent rank.
+Interpreted the model coefficients and odds ratios to understand their relationship with match results.
+Tested an interaction between home/away status and opponent rank, retaining the simpler model based on the likelihood-ratio test and AIC.
+Checked the proportional odds assumption by comparing coefficients from separate binary logistic models, noting some differences.
+Calculated predicted probabilities of losing, drawing and winning for different home/away and opponent rank combinations, and summarised the key findings.
