@@ -42,13 +42,13 @@ United scores?
 Dataset: ashford_matches.csv
 Method: Poisson regression
 
-Shajesh:
+Terry:
 - Exploratory analysis and summary statistics
 - Relevant plots
 - Initial model fitting and justification
 - Model selection
 
-Terry:
+Shajesh:
 - Model diagnostics and goodness of fit
 - Overdispersion and influential observations
 - Alternative models if necessary
