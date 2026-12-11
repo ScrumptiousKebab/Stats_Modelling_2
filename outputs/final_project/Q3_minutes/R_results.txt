@@ -1,0 +1,139 @@
+  group   n     mean       sd median  min  max
+1   DEF 216 2711.324 581.9641   2742 1097 3960
+2   FWD 136 2107.684 656.4935   2135  105 3810
+3    GK  62 3335.371 540.8320   3442 1705 3960
+4   MID 206 2407.189 657.4745   2407  679 3960
+  group   n     mean       sd median  min  max
+1     1  20 2109.250 839.6655 2340.5  105 3081
+2     2 133 2384.353 724.2501 2402.0  703 3960
+3     3 239 2505.615 669.5825 2477.0  826 3960
+4     4 158 2662.304 707.2609 2630.5  576 3960
+5     5  70 2802.500 657.1252 2773.0 1488 3960
+                  model coefficients      AIC  R_squared adjusted_R_squared
+1        Intercept_only            1 9903.478 0.00000000         0.00000000
+2         Position_only            4 9740.068 0.23909166         0.23538593
+3         Training_only            2 9876.790 0.04521743         0.04367247
+4              Additive            5 9707.756 0.28005809         0.27537554
+5           Interaction            8 9708.852 0.28572979         0.27756003
+6    Training_as_factor            8 9712.529 0.28148133         0.27326298
+7 Additional_covariates            8 9713.208 0.28069351         0.27246615
+8    Club_fixed_effects           28 9717.894 0.32051976         0.28952995
+  residual_SD
+1    710.0383
+2    620.8732
+3    694.3606
+4    604.4192
+5    603.5075
+6    605.2996
+7    605.6314
+8    598.4869
+                        comparison df_num df_den          F      p_value
+1           Overall additive model      4    615 59.8088974 1.145709e-42
+2    Add training load to position      1    615 34.9949887 5.488496e-09
+3    Add position to training load      3    615 66.8697504 1.962557e-37
+4     Position by load interaction      3    612  1.6198708 1.835544e-01
+5 Nonlinear load (factor vs score)      3    612  0.4040831 7.501184e-01
+6   Age, previous injuries and BMI      3    612  0.1802079 9.098348e-01
+7 Club fixed effects (sensitivity)     23    592  1.5327129 5.388733e-02
+
+Call:
+lm(formula = minutes_played ~ position + load_c, data = players)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1713.72  -415.38     5.11   418.51  1562.40 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2696.70      41.20  65.454  < 2e-16 ***
+positionFWD  -621.74      66.23  -9.387  < 2e-16 ***
+positionGK    578.47      87.42   6.617 7.99e-11 ***
+positionMID  -321.57      58.94  -5.456 7.06e-08 ***
+load_c        143.54      24.26   5.916 5.49e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 604.4 on 615 degrees of freedom
+Multiple R-squared:  0.2801,	Adjusted R-squared:  0.2754 
+F-statistic: 59.81 on 4 and 615 DF,  p-value: < 2.2e-16
+
+         term  estimate std_error   lower_95  upper_95       p_value  club_SE
+1 (Intercept) 2696.7046  41.19970 2615.79539 2777.6137 2.509531e-279 48.09885
+2 positionFWD -621.7387  66.23340 -751.80980 -491.6677  1.179129e-19 62.23465
+3  positionGK  578.4735  87.42401  406.78767  750.1592  7.988779e-11 85.72808
+4 positionMID -321.5672  58.93558 -437.30659 -205.8278  7.057055e-08 72.84273
+5      load_c  143.5370  24.26392   95.88684  191.1872  5.488496e-09 20.05686
+  club_lower_95 club_upper_95 club_p_value
+1     2597.2045     2796.2046 4.180254e-26
+2     -750.4809     -492.9966 7.786840e-10
+3      401.1314      755.8155 6.979246e-07
+4     -472.2539     -170.8805 2.003315e-04
+5      102.0463      185.0278 2.745205e-07
+             comparison df_num df_den           F      p_value
+1              Position      3     23 114.6522447 5.629492e-14
+2         Training load      1     23  51.2155997 2.745205e-07
+3           Interaction      3     23   1.2291067 3.217909e-01
+4        Nonlinear load      3     23   0.4562255 7.154674e-01
+5 Additional covariates      3     23   0.3511770 7.886655e-01
+                         metric        value
+1                             n 6.200000e+02
+2                         clubs 2.400000e+01
+3                 missing_cells 0.000000e+00
+4                duplicate_rows 0.000000e+00
+5                  mean_minutes 2.540266e+03
+6                    sd_minutes 7.100383e+02
+7                   min_minutes 1.050000e+02
+8                   max_minutes 3.960000e+03
+9             n_at_observed_max 1.600000e+01
+10           GK_at_observed_max 1.200000e+01
+11                     GK_count 6.200000e+01
+12                  residual_SD 6.044192e+02
+13                 BP_statistic 6.447898e+00
+14                         BP_p 1.681030e-01
+15                    Shapiro_W 9.975821e-01
+16                    Shapiro_p 5.118990e-01
+17                   max_Cook_D 2.772244e-02
+18                 max_Cook_row 5.310000e+02
+19          Cook_above_4_over_n 2.800000e+01
+20 max_abs_studentized_residual 2.876099e+00
+21                   min_fitted 1.787892e+03
+22                   max_fitted 3.562252e+03
+                  model        term  estimate   lower_95  upper_95
+1              Additive positionFWD -621.7387 -751.80980 -491.6677
+2              Additive  positionGK  578.4735  406.78767  750.1592
+3              Additive positionMID -321.5672 -437.30659 -205.8278
+4              Additive      load_c  143.5370   95.88684  191.1872
+5    Club_fixed_effects positionFWD -618.7828 -749.63225 -487.9334
+6    Club_fixed_effects  positionGK  583.7121  410.72856  756.6955
+7    Club_fixed_effects positionMID -321.6960 -440.33339 -203.0587
+8    Club_fixed_effects      load_c  134.4692   85.65993  183.2784
+9  Exclude_largest_Cook positionFWD -621.9444 -751.25367 -492.6351
+10 Exclude_largest_Cook  positionGK  606.0649  434.34805  777.7817
+11 Exclude_largest_Cook positionMID -321.7653 -436.82684 -206.7037
+12 Exclude_largest_Cook      load_c  145.1678   97.78363  192.5520
+13 Exclude_observed_max positionFWD -604.2398 -732.77214 -475.7076
+14 Exclude_observed_max  positionGK  452.1568  267.86378  636.4499
+15 Exclude_observed_max positionMID -311.1239 -425.70941 -196.5384
+16 Exclude_observed_max      load_c  140.6002   93.15467  188.0457
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
