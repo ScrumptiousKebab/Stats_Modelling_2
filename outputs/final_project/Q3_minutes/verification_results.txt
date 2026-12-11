@@ -1,0 +1,39 @@
+Independent numerical verification (Python/statsmodels). The R script has not been executed.
+The CSVs and PNGs in this package are preview outputs, not R-generated files.
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         minutes_played   R-squared:                       0.280
+Model:                            OLS   Adj. R-squared:                  0.275
+Method:                 Least Squares   F-statistic:                     108.1
+Date:                Fri, 11 Dec 2026   Prob (F-statistic):           1.46e-14
+Time:                        17:26:16   Log-Likelihood:                -4847.9
+No. Observations:                 620   AIC:                             9706.
+Df Residuals:                     615   BIC:                             9728.
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+======================================================================================
+                         coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept           2696.7046     48.099     56.066      0.000    2597.205    2796.205
+C(position)[T.FWD]  -621.7387     62.235     -9.990      0.000    -750.481    -492.997
+C(position)[T.GK]    578.4735     85.728      6.748      0.000     401.131     755.815
+C(position)[T.MID]  -321.5672     72.843     -4.415      0.000    -472.254    -170.881
+load_c               143.5370     20.057      7.157      0.000     102.046     185.028
+==============================================================================
+Omnibus:                        2.643   Durbin-Watson:                   2.041
+Prob(Omnibus):                  0.267   Jarque-Bera (JB):                2.357
+Skew:                          -0.066   Prob(JB):                        0.308
+Kurtosis:                       2.728   Cond. No.                         4.83
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+Clustered Wald tests (CR1, F approximation):
+           comparison  df_num  df_den          F      p_value
+             Position       3      23 114.652245 5.629492e-14
+        Training load       1      23  51.215600 2.745205e-07
+          Interaction       3      23   1.229107 3.217909e-01
+       Nonlinear load       3      23   0.456225 7.154674e-01
+Additional covariates       3      23   0.351177 7.886655e-01
