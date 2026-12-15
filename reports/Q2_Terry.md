@@ -31,7 +31,7 @@ Ashford failed to score in nine Away matches, compared to five Home matches. Sco
 
 Figure 1: Goals scored against opponent (ranked by final league position), distinguishing home and away matches
 
-
+<img width="252" height="146" alt="Opponent rank and venue plot" src="https://github.com/user-attachments/assets/b24f405a-299f-4806-8cda-e12428a8fb83" />
 
 Ashford played each opponent once at home and once away, so the higher home average cannot be explained by facing weaker opposition at home. We can see in Figure 1 Home scoring is often greater than that of Away scoring against the same opponents. The relationship between goals and opponent rank isn't immediately clear here, with considerable variation in the graph.
 
