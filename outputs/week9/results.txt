@@ -1,0 +1,73 @@
+Week 9 - Contingency Tables II | Mao Mao
+Source: data/league_players.csv
+Players: 620   Clubs: 24   Injured: 115
+Previous injuries in three seasons: Any = 1 or more, None = 0.
+All odds ratios compare Any with None for current-season injury.
+
+Original previous injury counts and current-season injury
+        injury
+previous Yes  No
+       0  32 263
+       1  33 138
+       2  26  68
+       3  15  24
+       4   9  12
+
+Observed counts with totals
+       injury
+history Yes  No Sum
+   Any   83 242 325
+   None  32 263 295
+   Sum  115 505 620
+
+Row percentages
+       injury
+history   Yes    No
+   Any  25.54 74.46
+   None 10.85 89.15
+Difference (Any minus None) = 14.69 percentage points
+
+Expected counts under independence
+       injury
+history   Yes     No
+   Any  60.28 264.72
+   None 54.72 240.28
+
+Pearson X2(1) = 22.0908, p = 2.6006e-06 (uncorrected)
+Crude OR = 2.8188 (95% CI 1.8088 to 4.3927)
+
+Counts within each position
+                 injury Yes No
+position history
+GK       Any              9 20
+         None             8 25
+DEF      Any             26 96
+         None             8 86
+MID      Any             29 69
+         None            10 98
+FWD      Any             19 57
+         None             6 54
+
+Percentage injured within each group
+       position
+history    GK   DEF   MID   FWD
+   Any  31.03 21.31 29.59 25.00
+   None 24.24  8.51  9.26 10.00
+
+Odds ratios and 95% CIs by position (Wald) and pooled (MH)
+           OR  lower  upper
+GK     1.4062 0.4592 4.3068
+DEF    2.9115 1.2517 6.7722
+MID    4.1188 1.8844 9.0029
+FWD    3.0000 1.1142 8.0772
+Pooled 2.9433 1.8783 4.6123
+
+Poisson log-linear models for the 16 cell counts
+M1: conditional independence | M2: common OR | M3: saturated
+M1 vs M2: G2(1) = 24.4567, p = 7.5999e-07
+M2 vs M3: G2(3) = 2.3803, p = 0.49732
+Minimum fitted count: M1 7.95, M2 5.80
+Largest absolute Pearson residual for M2: 0.914
+
+Mantel-Haenszel X2(1) = 23.4538, p = 1.2795e-06 (uncorrected)
+Position-adjusted MH OR = 2.9433 (95% CI 1.8783 to 4.6123)
