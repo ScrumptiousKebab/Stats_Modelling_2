@@ -137,3 +137,19 @@ If there is evidence of overdispersion, we may need to adjust our approach by us
 I will upload my R script to the group’s shared workspace and document my variable choices in our decision-notes file. 
 These are my current exploratory findings from Week 6 and should not be treated as the group's final model selection.
 
+
+## Week 9 - Contingency Tables II
+**Mao Mao | 16 December 2026**
+
+### Choice of variables
+
+I returned to the Week 4 injury question. I grouped the number of injuries in the three previous seasons into none and at least one. This gives a clear comparison within each playing position and avoids splitting small groups of players across five injury counts. I kept the original counts in the output because the binary comparison loses information about repeated injuries.
+
+### Comparing positions
+
+I used playing position as the third variable because injury proportions could differ by role. I fitted three log-linear models to the cell counts. Adding a common association between previous and current injury improved the fit over conditional independence (G² = 24.46, 1 df, p < 0.001). Allowing this association to vary by position gave little further improvement (G² = 2.38, 3 df, p = 0.497). The minimum fitted count under the common association model was 5.80.
+
+### Decision
+
+I reported a common Mantel–Haenszel odds ratio of 2.94 (95% CI 1.88–4.61) alongside the four position-specific estimates. I kept the separate intervals visible because the goalkeeper estimate was imprecise. This comparison adjusts for position only. The final Q1 analysis can still use the original injury count and examine other player characteristics.
+
