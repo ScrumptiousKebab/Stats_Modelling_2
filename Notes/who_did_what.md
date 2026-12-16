@@ -62,6 +62,15 @@ For Week 6, I worked on identifying count outcomes in the datasets and fitting P
 - Implemented relative file paths in the R script to ensure the code runs seamlessly across the group's shared workspace.
 
 
+## Mao Mao - Week 9: Contingency Tables II
+
+For Week 9, I revisited the injury question from Week 4 to see whether the association with previous injuries held within each playing position.
+
+- Compared the numbers and percentages injured among players with and without a previous injury in the last three seasons.
+- Constructed a 2 × 2 × 4 table by playing position and calculated odds ratios with 95% confidence intervals.
+- Compared three log-linear models to check whether one odds ratio could summarise the association across positions.
+- Reported the Mantel–Haenszel estimate, plotted the results and discussed the uncertainty for goalkeepers.
+
 
 ## Lefteris Panayiotis - Week 10: Ordinal Regression
 For Week 10, I explored how home/away status and opponent rank were related to match results, using an ordinal regression model.
