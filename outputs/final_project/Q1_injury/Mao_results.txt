@@ -1,0 +1,49 @@
+Q1 | Mao Mao | Player injury risk
+620 players, 24 clubs, 115 players injured (18.55%), 0 missing values.
+Outcome: injured = 1. Previous injuries are counted over the three prior seasons.
+Proposed formula: injured ~ prev_injuries + age + training_load
+Link: logit. Raw units, no centring. Candidate fits are stored in fits.
+
+Model comparisons on the same players
+         model   n parameters deviance     AIC delta_AIC
+          Null 620          1  594.714 596.714 49.876240
+       History 620          2  562.714 566.714 19.876497
+      Additive 620          4  539.270 547.270  0.432324
+      Expanded 620          8  536.226 552.226  5.388525
+         Week4 620          9  536.224 554.224  7.386507
+       PlusBMI 620          5  538.858 548.858  2.020221
+  PlusPosition 620          7  536.529 550.529  3.691075
+     NoHistory 620          3  570.751 576.751 29.913989
+         NoAge 620          3  552.803 558.803 11.965080
+        NoLoad 620          3  547.861 553.861  7.023072
+ HistoryFactor 620          7  538.517 552.517  5.679504
+    LoadFactor 620          7  535.080 549.080  2.242519
+      AgeCurve 620          5  538.562 548.562  1.724491
+   Interaction 620          5  536.838 546.838  0.000000
+
+Nested tests (usual independence assumption, exploratory p-values)
+      smaller        larger         G2 df    p_value
+         Null       History 31.9997433  1 1.5419e-08
+      History      Additive 23.4441731  2 8.1126e-06
+     Additive      Expanded  3.0437990  4 5.5052e-01
+     Expanded         Week4  0.0020185  1 9.6417e-01
+      PlusBMI      Expanded  2.6316961  3 4.5196e-01
+ PlusPosition      Expanded  0.3025496  1 5.8229e-01
+    NoHistory      Additive 31.4816650  1 2.0133e-08
+        NoAge      Additive 13.5327557  1 2.3444e-04
+       NoLoad      Additive  8.5907481  1 3.3788e-03
+     Additive HistoryFactor  0.7528196  3 8.6072e-01
+     Additive    LoadFactor  4.1898052  3 2.4168e-01
+     Additive      AgeCurve  0.7078334  1 4.0016e-01
+     Additive   Interaction  2.4323241  1 1.1886e-01
+
+Log loss per held-out player, leaving out one club at a time (lower is better)
+Additive 0.442358 | Interaction 0.442322
+
+Logit estimates. SEs and club-adjusted 95% limits refer to Additive only.
+          term additive expanded    week4 model_se  club_se lower_logit upper_logit
+   (Intercept) -5.78861 -4.96806 -4.98199 0.858895 0.933319   -7.719324    -3.85789
+ prev_injuries  0.51129  0.50707  0.50712 0.091120 0.095957    0.312785     0.70979
+           age  0.10533  0.10723  0.10721 0.029078 0.030780    0.041655     0.16900
+ training_load  0.32005  0.30082  0.29962 0.110277 0.121450    0.068817     0.57129
+CR1, t with G-1 df. Intervals are approximate and conditional on this model.

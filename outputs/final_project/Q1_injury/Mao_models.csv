@@ -1,0 +1,15 @@
+"model","formula","n","parameters","deviance","AIC","delta_AIC"
+"Null","injured ~ 1",620,1,594.713749676869,596.713749676869,49.8762404731219
+"History","injured ~ prev_injuries",620,2,562.714006417774,566.714006417774,19.8764972140267
+"Additive","injured ~ prev_injuries + age + training_load",620,4,539.26983328259,547.26983328259,0.432324078842726
+"Expanded","injured ~ prev_injuries + age + training_load + bmi + position",620,8,536.226034296318,552.226034296318,5.38852509257072
+"Week4","injured ~ prev_injuries + age + training_load + bmi + position + minutes_played",620,9,536.224015836172,554.224015836172,7.38650663242481
+"PlusBMI","injured ~ prev_injuries + age + training_load + bmi",620,5,538.857730372906,548.857730372906,2.02022116915896
+"PlusPosition","injured ~ prev_injuries + age + training_load + position",620,7,536.528583923578,550.528583923578,3.69107471983079
+"NoHistory","injured ~ age + training_load",620,3,570.751498324142,576.751498324142,29.9139891203951
+"NoAge","injured ~ prev_injuries + training_load",620,3,552.802589014516,558.802589014516,11.965079810769
+"NoLoad","injured ~ prev_injuries + age",620,3,547.860581373905,553.860581373905,7.02307217015812
+"HistoryFactor","injured ~ age + training_load + factor(prev_injuries)",620,7,538.517013640299,552.517013640299,5.6795044365515
+"LoadFactor","injured ~ prev_injuries + age + factor(training_load)",620,7,535.080028094433,549.080028094433,2.24251889068569
+"AgeCurve","injured ~ prev_injuries + age + training_load + I((age - 25)^2)",620,5,538.561999893747,548.561999893747,1.72449069000015
+"Interaction","injured ~ prev_injuries + age + training_load + prev_injuries:training_load",620,5,536.837509203747,546.837509203747,0
