@@ -1,0 +1,7 @@
+Single term deletions
+
+Model:
+goals_scored ~ home_away * opponent_rank
+                        Df Deviance    AIC     LRT Pr(>Chi)
+<none>                       49.423 135.07                 
+home_away:opponent_rank  1   49.785 133.43 0.36103   0.5479
