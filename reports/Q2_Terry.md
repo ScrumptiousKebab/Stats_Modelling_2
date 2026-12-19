@@ -1,5 +1,16 @@
 **Q2: How are home advantage and opponent strength associated with the number of goals Ashford United scores?**
 
+**_Group Report Draft_**
+
+Across 46 matches, Ashford United scored an average of 0.87 more goals per match at home than away (1.74 versus 0.87). Ashford played each opponent once at home and once away, so the higher home average cannot be explained by facing weaker opposition at home. The eight-goal home match against the lowest-ranked opponent may be influential in estimating the relationship between goals scored and opponent rank.
+
+As the number of goals scored per match is a non-negative count, we initially fitted an additive Poisson regression model with a log link to assess the association with each explanatory variable whilst accounting for the other:
+
+Yᵢ ∼ Poisson(μᵢ): **_log(μᵢ) = β₀ + β₁Hᵢ + β₂Rᵢ_**
+
+Here, μᵢ is the expected number of goals scored in match i, Hᵢ indicates venue (1 = home, 0 = away) and Rᵢ represents the opponent’s final league position (1 = highest). We treated opponent rank as numerical, assuming a constant percentage change in expected goals for each place lower in the league.
+
+We then tested whether the relative home advantage varied with opponent rank. Including the interaction did not significantly improve model fit (likelihood-ratio χ² = 0.361, 1 df, p = 0.548). The additive model also had a lower AIC (133.43 versus 135.07). Removing either venue (p = 0.009) or opponent rank (p = 0.004) significantly worsened model fit, supporting the inclusion of both variables in the additive model.
 **_Data and initial checks_**
 
 The dataset contains 46 matches, equally split between home and away, with no missing values. Goals scored is a count variable, while home/away is categorical. Opponent rank records final league position.
