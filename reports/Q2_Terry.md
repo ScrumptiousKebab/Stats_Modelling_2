@@ -11,6 +11,7 @@ Yᵢ ∼ Poisson(μᵢ): **_log(μᵢ) = β₀ + β₁Hᵢ + β₂Rᵢ_**
 Here, μᵢ is the expected number of goals scored in match i, Hᵢ indicates venue (1 = home, 0 = away) and Rᵢ represents the opponent’s final league position (1 = highest). We treated opponent rank as numerical, assuming a constant percentage change in expected goals for each place lower in the league.
 
 We then tested whether the relative home advantage varied with opponent rank. Including the interaction did not significantly improve model fit (likelihood-ratio χ² = 0.361, 1 df, p = 0.548). The additive model also had a lower AIC (133.43 versus 135.07). Removing either venue (p = 0.009) or opponent rank (p = 0.004) significantly worsened model fit, supporting the inclusion of both variables in the additive model.
+
 **_Data and initial checks_**
 
 The dataset contains 46 matches, equally split between home and away, with no missing values. Goals scored is a count variable, while home/away is categorical. Opponent rank records final league position.
