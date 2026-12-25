@@ -104,3 +104,20 @@ For the final project, I was responsible for the analysis of how playing positio
 - `reports/Q3_technical_notes.md`
 - `outputs/final_project/Q3_minutes/`
 
+## Final Group Project - Q2: Ashford United Goals Scored (Diagnostics and Interpretation)
+Shajesh Jeyashanker
+
+For the final project, I was responsible for the diagnostics, model checking, alternative model comparisons and interpretation for Q2. This was followed on from Terry's exploratory analysis and selected additive Poisson model.
+
+- Refitted the selected additive Poisson regression model in a self-contained R script using relative file paths.
+- Assessed overall goodness of fit and checked for overdispersion using the residual deviance test, fitted-count checks and the Pearson dispersion estimate.
+- Examined model assumptions and identified unusual observations using standardised deviance residuals, leverages, Cook's distances and diagnostic plots.
+- Investigated the influence of the 8-goal home match (Match 8) through a sensitivity analysis refitting the model without that observation.
+- Fitted and compared alternative count models (quasi-Poisson and Negative Binomial) using F-tests and AIC to confirm whether an overdispersed model was needed.
+- Calculated scoring-rate ratios and 95% profile-likelihood confidence intervals, including a 10-place opponent-rank comparison, and formatted the results table.
+- Interpreted the findings in context, discussed the limitations of the analysis and prepared the written Q2 continuation and supporting decision notes.
+
+**Files:** 
+- `code/Q2_Shajesh.R`
+- `Q2_Shajesh.md`
+- `outputs/Q2_diagnostics.png`
