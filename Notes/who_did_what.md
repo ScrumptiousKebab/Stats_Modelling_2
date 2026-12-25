@@ -109,7 +109,7 @@ Shajesh Jeyashanker
 
 For the final project, I was responsible for the diagnostics, model checking, alternative model comparisons and interpretation for Q2. This was followed on from Terry's exploratory analysis and selected additive Poisson model.
 
-- Refitted the selected additive Poisson regression model in a self-contained R script using relative file paths.
+- Refitted the selected additive Poisson regression model in R to reproduce the baseline model
 - Assessed overall goodness of fit and checked for overdispersion using the residual deviance test, fitted-count checks and the Pearson dispersion estimate.
 - Examined model assumptions and identified unusual observations using standardised deviance residuals, leverages, Cook's distances and diagnostic plots.
 - Investigated the influence of the 8-goal home match (Match 8) through a sensitivity analysis refitting the model without that observation.
