@@ -232,7 +232,7 @@ These results describe statistical associations rather than causal effects. The 
 **Shajesh Jeyashanker**
 
 ### Research question and starting point
-Q2 investigates how home advantage and opponent strength are associated with the number of goals Ashford United scores, using the 46-match dataset. Following on from Terry's exploratory analysis and model selection, I started from the selected additive Poisson regression model with a log link, with venue (away as the reference category) and opponent rank (treated as numerical) as the explanatory variables. My role was to assess goodness of fit and overdispersion, check residuals and influential observations (especially the 8-goal match), test alternative count models, and produce the rate ratios, confidence intervals, interpretation and limitations.
+Q2 investigates how home advantage and opponent strength are associated with the number of goals Ashford United scores, using the 46-match dataset. Following on from Terry's exploratory analysis and model selection, I started from the selected additive Poisson regression model with a log link, with venue (away as the reference category) and opponent rank (treated as numerical) as the explanatory variables. My role was to assess goodness of fit and overdispersion, check residuals and influential observations (especially the 8-goal match), test alternative count models and produce the rate ratios, confidence intervals, interpretation and limitations.
 
 ### Decision 1 - Goodness of fit and overdispersion
 I checked overall fit by comparing the residual deviance (49.785) against a chi-squared distribution with 43 degrees of freedom, which gave p = 0.221 and no evidence of lack of fit at the 5% level. Because all fitted goal counts were below 5 (ranging from 0.43 to 3.00), the chi-squared approximation is less reliable here, so I did not rely on this test alone.
@@ -247,16 +247,16 @@ To confirm whether an overdispersed count model was needed, I fitted both a quas
 Because neither alternative improved fit or changed the conclusions, I retained the simpler standard additive Poisson model.
 
 ### Decision 3 - Residual diagnostics and flagged matches
-I assessed model assumptions using standardised deviance residuals, leverages and Cook's distances, alongside diagnostic plots (residuals vs fitted, Normal Q-Q, Cook's distance and residuals vs leverage). The residuals vs fitted plot showed no clear curvature or funnelling, and the Normal Q-Q plot looked reasonable for small discrete counts apart from the upper tail.
+I assessed model assumptions using standardised deviance residuals, leverages and Cook's distances, alongside diagnostic plots (residuals vs fitted, Normal Q-Q, Cook's distance and residuals vs leverage). The residuals vs fitted plot showed no clear curvature or funnelling and the Normal Q-Q plot looked reasonable for small discrete counts apart from the upper tail.
 
-Using standard screening thresholds (|standardised residual| > 2, leverage > 2p/n = 0.130, and Cook's distance > 4/n = 0.087), three matches were flagged:
+Using standard screening thresholds (|standardised residual| > 2, leverage > 2p/n = 0.130 and Cook's distance > 4/n = 0.087), three matches were flagged:
 - Match 7 (Home vs rank 18, 0 goals scored) had a moderately large negative residual (-2.15), but low leverage (0.060) and low Cook's distance (0.049).
 - Match 10 (Home vs rank 23, 2 goals scored) had slightly elevated leverage (0.136), but a small residual (-0.57) and negligible Cook's distance (0.015).
 
 Neither Match 7 nor Match 10 had any meaningful impact on the fitted model, so both were kept without further adjustment.
 
 ### Decision 4 - Handling the 8-goal match (Match 8)
-Match 8 (the 8-0 home win against the 24th-ranked opponent, fitted = 3.00) stood out across all influence measures, with the largest standardised deviance residual (2.61), highest leverage (0.162), and a Cook's distance of 0.639 (well above 0.087).
+Match 8 (the 8-0 home win against the 24th-ranked opponent, fitted = 3.00) stood out across all influence measures, with the largest standardised deviance residual (2.61), highest leverage (0.162) and a Cook's distance of 0.639 (well above 0.087).
 
 I carried out a sensitivity analysis by refitting the additive Poisson model without Match 8 (n = 45). Excluding it reduced the residual deviance to 42.387 on 42 degrees of freedom (p = 0.454) and lowered phi to 0.777. Both effects became smaller and were no longer significant at the 5% level:
 - Home (vs Away): rate ratio fell from 2.00 to 1.71 (95% CI: 0.98 to 3.03; LRT p = 0.058).
@@ -270,4 +270,4 @@ log(mu) = -0.899 + 0.693(Home) + 0.054(opponent rank).
 
 Holding opponent rank constant, playing at home was associated with an expected scoring rate 2.00 times higher than playing away (95% profile-likelihood CI: 1.18 to 3.49; LRT p = 0.009). Holding venue constant, each one-place drop in opponent league position was associated with a 5.6% increase in expected goals scored (rate ratio = 1.056, 95% CI: 1.017 to 1.098; LRT p = 0.004), which corresponds to a 1.72 times higher expected scoring rate against an opponent 10 places lower in the table (95% CI: 1.19 to 2.54).
 
-These results describe statistical associations rather than causal effects. Key limitations are the sensitivity of both effects to Match 8, the small sample size (46 matches) leading to wide confidence intervals and small fitted counts, the linear assumption on opponent rank, and omitted match-level factors such as tactics, injuries and team form.
+These results describe statistical associations rather than causal effects. Key limitations are the sensitivity of both effects to Match 8, the small sample size (46 matches) leading to wide confidence intervals and small fitted counts, the linear assumption on opponent rank and omitted match-level factors such as tactics, injuries and team form.
