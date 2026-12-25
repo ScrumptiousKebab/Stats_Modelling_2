@@ -81,3 +81,26 @@ For Week 10, I explored how home/away status and opponent rank were related to m
 - Tested an interaction between home/away status and opponent rank, retaining the simpler model based on the likelihood-ratio test and AIC.
 - Checked the proportional odds assumption by comparing coefficients from separate binary logistic models, noting some differences.
 - Calculated predicted probabilities of losing, drawing and winning for different home/away and opponent rank combinations, and summarised the key findings.
+
+
+## Final Group Project - Q3: Player Minutes Played
+
+**Mikael Garayev**
+
+For the final project, I was responsible for the analysis of how playing position and training load are associated with players' total minutes played.
+
+- Explored the player dataset, including summary statistics and visualisations of minutes played across playing positions and training-load levels.
+- Developed and fitted multiple linear regression models to investigate the relationship between minutes played, playing position and training load.
+- Compared alternative model specifications, including separate predictors, an additive model, interaction effects and alternative treatments of training load.
+- Carried out model selection using partial F-tests and AIC, and investigated whether additional variables such as age, BMI and previous injuries improved the model.
+- Examined model assumptions and fit using residual plots, normality and heteroscedasticity tests, and influence diagnostics.
+- Investigated the effect of influential observations and players at the maximum observed playing time through sensitivity analyses.
+- Calculated coefficient estimates, 95% confidence intervals and club-clustered standard errors to account for potential dependence between players at the same club.
+- Interpreted the findings, considered the limitations of the analysis and prepared the written Q3 analysis and supporting technical notes.
+
+**Files:**
+- `code/final_project/Q3_Mikael.R`
+- `reports/Q3_Mikael.md`
+- `reports/Q3_technical_notes.md`
+- `outputs/final_project/Q3_minutes/`
+
