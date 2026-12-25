@@ -153,3 +153,78 @@ I used playing position as the third variable because injury proportions could d
 
 I reported a common Mantel–Haenszel odds ratio of 2.94 (95% CI 1.88–4.61) alongside the four position-specific estimates. I kept the separate intervals visible because the goalkeeper estimate was imprecise. This comparison adjusts for position only. The final Q1 analysis can still use the original injury count and examine other player characteristics.
 
+
+
+## Final Project - Q3: Player Minutes Played
+
+**Mikael Garayev**
+
+### Research question and initial exploration
+
+The group allocated Q3 to investigate the extent to which playing position and training load explain differences in players' total season minutes.
+
+I used the player dataset, containing 620 observations across 24 clubs. Minutes played was selected as the response variable, with playing position and training load as the main explanatory variables.
+
+Exploratory analysis showed differences in average minutes across playing positions and an increasing pattern in average minutes across training-load scores. This supported investigating both variables together.
+
+### Decision 1 - Choice of model
+
+I chose multiple linear regression because minutes played is a quantitative response variable.
+
+Playing position was treated as a categorical variable, with defenders as the reference category. Training load was entered as a numerical predictor and centred at 3, making the intercept the estimated mean minutes for a defender with a training-load score of 3.
+
+### Decision 2 - Additive model versus alternative specifications
+
+I initially compared models containing position alone, training load alone and both predictors together.
+
+The additive model was retained because both predictors improved the model:
+- Adding position to training load: F(3, 615) = 66.87, p < 0.001.
+- Adding training load to position: F(1, 615) = 34.99, p < 0.001.
+
+I also investigated whether the relationship varied across playing positions by adding an interaction. This did not provide sufficient evidence of improvement (F(3, 612) = 1.62, p = 0.184).
+
+Treating training load as a categorical variable rather than a numerical score also did not improve the model (p = 0.750).
+
+Adding age, BMI and previous injuries did not provide sufficient evidence of additional explanatory value (p = 0.910).
+
+The additive model had the lowest AIC among the main specifications considered (9,707.76, compared with 9,708.85 for the interaction model). I therefore retained the simpler additive specification.
+
+### Decision 3 - Club-level dependence
+
+Players are grouped within clubs, so I investigated whether allowing for potential within-club dependence affected the inference.
+
+I calculated club-clustered standard errors and confidence intervals using a CR1 correction and a t-reference distribution with 23 degrees of freedom.
+
+The clustered Wald tests supported the same overall model-selection conclusions. I retained the additive model but reported club-clustered confidence intervals in the final analysis.
+
+### Decision 4 - Model diagnostics and influential observations
+
+I assessed model fit using residual plots, a Shapiro-Wilk test, a studentized Breusch-Pagan test and Cook's distances.
+
+The Shapiro-Wilk test (p = 0.512) and Breusch-Pagan test (p = 0.168) provided no strong evidence against normality or constant variance, although these tests do not prove that the assumptions hold.
+
+The largest Cook's distance was approximately 0.0277 (observation 531). Although 28 observations exceeded the 4/n screening threshold, there was no reason to automatically remove these observations.
+
+I carried out a sensitivity analysis excluding the most influential observation. The main conclusions changed very little, so I retained it in the primary analysis.
+
+### Decision 5 - Maximum observed playing time
+
+I identified 16 players with the maximum observed season minutes of 3,960, including 12 goalkeepers.
+
+Removing these observations reduced the estimated goalkeeper contrast from approximately 578 to 452 minutes.
+
+I decided to retain all observations in the main model because the maximum was observed in the data, rather than being a confirmed data error. However, I highlighted the sensitivity of the goalkeeper estimate as a limitation.
+
+### Final model and interpretation
+
+The final additive model was:
+
+minutes played = 2696.70 - 621.74(FWD) + 578.47(GK) - 321.57(MID) + 143.54(training load - 3).
+
+The model explained approximately 28.0% of the variation in minutes played (adjusted R-squared = 27.5%).
+
+At the same training-load score, forwards and midfielders played fewer minutes than defenders, while goalkeepers played more. A one-point increase in training load was associated with approximately 144 additional minutes.
+
+These results describe statistical associations rather than causal effects. The analysis also leaves a substantial proportion of variation unexplained, and the timing of training load relative to playing time is unknown.
+
+
